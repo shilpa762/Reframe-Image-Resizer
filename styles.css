@@ -32,6 +32,9 @@ h1,h2,p,figure{margin:0}
 
 /* Screen 2 */
 #box[data-move=x],#box[data-move=y]{cursor:grab}
+/* On touch screens, a swipe across the crop's direction still scrolls the page. */
+#box[data-move=x]{touch-action:pan-y pinch-zoom}
+#box[data-move=y]{touch-action:pan-x pinch-zoom}
 #box:active{cursor:grabbing!important}
 .app{--bg:#0E0F10;--panel:#17191B;--dock:#1D2126;--text:#F2F1EE;--muted:#ADAFB2;--line:#2C2F32;--control:#74787D;--mark:#F2B66D;--error:#FFB4AB;--stage-h:515px;color-scheme:dark;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-size:14px}
 .light .app{--bg:#E8E8E6;--panel:#FFF;--dock:#DADBD8;--text:#17181A;--muted:#4C4F54;--line:#D3D4D2;--control:#73777C;--mark:#8A4B00;--error:#A3211A;color-scheme:light}
