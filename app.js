@@ -76,7 +76,7 @@ async function openFile(file) {
   closeSettings();
   render();
   scrollTo(0, 0);
-  $('main').scrollTop = 0;
+  $('view').scrollTop = 0;
   $('title').focus({ preventScroll: true });
 }
 
@@ -258,7 +258,7 @@ function buildSize(s) {
 }
 
 function drawThumb(s) {
-  const [maxW, maxH] = phone.matches ? [64, 56] : [480, 144];
+  const [maxW, maxH] = phone.matches ? [64, 56] : [372, 112];
   const k = Math.min(maxW / s.w, maxH / s.h), dpr = Math.min(2, devicePixelRatio || 1);
   const w = Math.max(4, Math.round(s.w * k)), h = Math.max(4, Math.round(s.h * k));
   const key = [settingsKey(s), w, dpr].join();

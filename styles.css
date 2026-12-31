@@ -31,8 +31,8 @@ h1,h2,p,figure{margin:0}
 .collage b{display:block;font-weight:600}
 
 /* Screen 2 */
-.app{--bg:#0E0F10;--panel:#17191B;--text:#F2F1EE;--muted:#ADAFB2;--line:#2C2F32;--control:#74787D;--mark:#F2B66D;--error:#FFB4AB;--stage-h:515px;color-scheme:dark;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-size:14px}
-.light .app{--bg:#E8E8E6;--panel:#FFF;--text:#17181A;--muted:#4C4F54;--line:#D3D4D2;--control:#73777C;--mark:#8A4B00;--error:#A3211A;color-scheme:light}
+.app{--bg:#0E0F10;--panel:#17191B;--dock:#1D2126;--text:#F2F1EE;--muted:#ADAFB2;--line:#2C2F32;--control:#74787D;--mark:#F2B66D;--error:#FFB4AB;--stage-h:515px;color-scheme:dark;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-size:14px}
+.light .app{--bg:#E8E8E6;--panel:#FFF;--dock:#DADBD8;--text:#17181A;--muted:#4C4F54;--line:#D3D4D2;--control:#73777C;--mark:#8A4B00;--error:#A3211A;color-scheme:light}
 .app .error{color:var(--error)}
 .app header{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:8px 24px 0}
 .brand{font-size:18px;font-weight:700}
@@ -52,7 +52,10 @@ h1,h2,p,figure{margin:0}
 #theme[aria-checked=false] .icon:first-child,#theme[aria-checked=true] .icon:last-child{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.track::after{transition:none}}
 .body{flex:1;display:flex}
-#main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#view{padding:24px}
+#dock{background:var(--dock);border-top:1px solid var(--line)}
+#sizes{padding:16px 24px!important}
 #stage{position:relative;width:min(100%,824px,calc(var(--stage-h)*var(--r,1.6)));aspect-ratio:var(--r,1.6);margin:0 auto;overflow:hidden}
 #stage img{display:block;width:100%;height:100%;object-fit:contain}
 #box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(8,9,10,.66)}
@@ -63,7 +66,7 @@ h1,h2,p,figure{margin:0}
 .newImage{background:var(--panel);font-weight:600}
 .outline:hover{border-color:var(--mark)}
 .pick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;padding:0;border:0;background:none;text-align:left}
-.thumb{display:flex;align-items:flex-end;height:144px;max-width:100%}
+.thumb{display:flex;align-items:flex-end;height:112px;max-width:100%}
 .thumb canvas{display:block;max-width:100%}
 .pick[aria-pressed=true] canvas{outline:3px solid var(--mark);outline-offset:3px}
 .pick b{display:block;font-weight:600}
@@ -73,7 +76,7 @@ h1,h2,p,figure{margin:0}
 .tick input{width:24px;height:24px;margin:0;accent-color:var(--mark)}
 .app li:not(.off) .tick{display:none}
 .off canvas{opacity:.35}
-#addTile{width:96px;height:144px;border:1px dashed var(--control);background:none;font-weight:600}
+#addTile{width:96px;height:112px;border:1px dashed var(--control);background:none;font-weight:600}
 #openSettings,#done,#phoneAdd,.phoneSlider,#foot{display:none}
 .outline{min-height:40px;padding:0 12px;background:none;border:1px solid var(--control);border-radius:6px}
 
@@ -115,8 +118,11 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
 @media (min-width:761px){
   .app{height:100vh;height:100dvh;min-height:0}
   .body{min-height:0}
-  #main,aside{overflow:auto}
-  #main>*,aside>*{flex:none}
+  #view,aside{overflow:auto}
+  #view{flex:1;min-height:0}
+  #dock,aside>*{flex:none}
+  /* The preview shrinks on short windows so the sizes panel and warnings stay in view. */
+  .app{--stage-h:clamp(180px,100dvh - 460px,515px)}
 }
 @media (max-width:1000px){
   .upload header{padding:24px 32px}
@@ -147,7 +153,8 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   .deskSlider{display:none}
   .phoneSlider input{height:44px}
   .notice{justify-content:flex-start;margin:8px 16px}
-  #sizes{display:block;padding:0 16px}
+  #view{padding:0}
+  #sizes{display:block;padding:0 16px!important}
   #sizes li{display:flex;align-items:center;border-top:1px solid var(--line)}
   #sizes #addItem{display:none}
   .pick{flex:1;min-width:0;flex-direction:row;align-items:center;gap:12px;min-height:64px}
