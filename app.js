@@ -523,7 +523,7 @@ $('custom').onsubmit = e => {
 };
 
 /* Settings sheet on phones */
-const behind = ['bar', 'details', 'main', 'foot'];
+const behind = ['bar', 'main', 'foot'];
 function openSettings() {
   $('settings').classList.add('open');
   $('settings').setAttribute('role', 'dialog');
