@@ -76,7 +76,7 @@ h1,h2,p,figure{margin:0}
 .thumb{display:flex;align-items:flex-end;height:112px;max-width:100%}
 .thumb canvas{display:block;max-width:100%}
 .pick[aria-pressed=true] canvas{outline:3px solid var(--mark);outline-offset:3px}
-.pick b{display:block;font-weight:600}
+.pick b{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .pick .num{display:block}
 .pick .flag{display:block;color:var(--mark);font-weight:600}
 .tick{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px}
@@ -99,7 +99,7 @@ input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var
 #extras button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 #extras button:hover{color:var(--mark)}
 #custom{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px 8px}
-#custom .error{grid-column:1/-1}
+.full,#custom .error{grid-column:1/-1}
 .titleRow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .titleRow h2{min-width:0;overflow-wrap:anywhere;padding-top:7px}
 .iconBtn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted)}

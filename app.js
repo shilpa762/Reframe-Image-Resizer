@@ -194,7 +194,7 @@ async function runQueue() {
 const slug = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
 function fileName(s) {
   const base = slug(state.image.name.replace(/\.[^.]+$/, '')) || 'image';
-  return `${base}-${slug(s.name)}-${s.w}x${s.h}.${FORMATS[s.format][1]}`;
+  return `${base}-${slug(s.name) || 'custom'}-${s.w}x${s.h}.${FORMATS[s.format][1]}`;
 }
 
 let saving = false;
@@ -462,7 +462,7 @@ $('phoneAdd').onclick = openAdd;
 $('cancelAdd').onclick = closeAdd;
 
 function customError(field, text) {
-  ['cw', 'ch', 'cr'].forEach(id => $(id).setAttribute('aria-invalid', id === field));
+  ['cn', 'cw', 'ch', 'cr'].forEach(id => $(id).setAttribute('aria-invalid', id === field));
   $('customError').textContent = text || '';
   $('customError').hidden = !text;
   if (field) $(field).focus();
@@ -489,10 +489,11 @@ $('custom').onsubmit = e => {
     if (!Number.isInteger(n)) return customError(id, `Enter the ${side} as a whole number.`);
     if (n > MAX_SIDE) return customError(id, `Enter a ${side} of ${MAX_SIDE} px or less.`);
   }
-  const w = Number($('cw').value), h = Number($('ch').value), id = `custom-${w}x${h}`;
-  const same = state.sizes.find(s => s.id === id);
-  if (same) return customError('cw', 'You already have this custom size.');
-  addSize(makeSize([id, 'Custom size', w, h]));
+  const w = Number($('cw').value), h = Number($('ch').value);
+  const name = $('cn').value.trim() || 'Custom size';
+  // Same name and dimensions would also mean the same file name.
+  if (state.sizes.some(s => slug(s.name) === slug(name) && s.w === w && s.h === h)) return customError('cn', 'You already have this size. Change its name or dimensions.');
+  addSize(makeSize([`custom-${name}-${w}x${h}`, name, w, h]));
 };
 
 /* Settings sheet on phones */
