@@ -354,9 +354,9 @@ function update() {
   }
   showNotices(notices);
 
+  $('done').textContent = state.adding ? 'Cancel' : 'Done';
   $('addPanel').hidden = !state.adding;
   $('editPanel').hidden = state.adding || !s;
-  $('phoneAdd').hidden = state.adding;
   $('addTile').setAttribute('aria-expanded', state.adding);
   $('addTop').setAttribute('aria-expanded', state.adding);
   $('bg').value = state.bg;
@@ -386,7 +386,7 @@ function update() {
   const label = !state.sizes.length ? 'Add a size' : !good ? 'No sizes to download' : `Download ${good} image${good === 1 ? '' : 's'}`;
   all('[data-export]').forEach(box => {
     // Phones have no room for the progress bar, so the button shows progress instead.
-    box.querySelector('.download').textContent = busy && box.id === 'foot' ? `Preparing ${done} of ${chosen.length}` : label;
+    box.querySelector('.download').textContent = busy && box.parentElement.id === 'foot' ? `Preparing ${done} of ${chosen.length}` : label;
     box.querySelector('.download').setAttribute('aria-disabled', busy || (!!state.sizes.length && !good));
     box.querySelector('.idle').hidden = busy;
     box.querySelector('.busy').hidden = !busy;
@@ -462,13 +462,15 @@ function openAdd(e) {
   addOpener = e && e.currentTarget && e.currentTarget.id === 'addTop' ? 'addTop' : 'addTile';
   state.adding = true;
   update();
+  $('settings').scrollTop = 0;
   if (phone.matches) openSettings();
-  ($('extras').querySelector('button') || $('cw')).focus();
+  if (!phone.matches) ($('extras').querySelector('button') || $('cn')).focus();
 }
 function closeAdd() {
+  if (phone.matches) { closeSettings(); return $('footAdd').focus(); }
   state.adding = false;
   update();
-  $(phone.matches ? 'phoneAdd' : addOpener).focus();
+  $(addOpener).focus();
 }
 function addSize(size) {
   state.sizes.push(size);
@@ -477,11 +479,12 @@ function addSize(size) {
   $('custom').reset();
   customError();
   render();
-  (phone.matches ? $('done') : size.el.pick).focus({ preventScroll: true });
-  if (!phone.matches) size.el.li.scrollIntoView({ block: 'nearest', inline: 'center' });
+  closeSettings();
+  size.el.pick.focus({ preventScroll: true });
+  size.el.li.scrollIntoView({ block: phone.matches ? 'center' : 'nearest', inline: 'center' });
 }
 $('addTile').onclick = $('addTop').onclick = e => state.adding ? closeAdd() : openAdd(e);
-$('phoneAdd').onclick = openAdd;
+$('footAdd').onclick = openAdd;
 $('cancelAdd').onclick = closeAdd;
 
 function customError(field, text) {
@@ -528,6 +531,7 @@ function openSettings() {
   $('backdrop').hidden = false;
   behind.forEach(id => { $(id).inert = true; });
   document.body.style.overflow = 'hidden';
+  $('settings').scrollTop = 0;
   $('done').focus();
 }
 function closeSettings() {
@@ -540,7 +544,7 @@ function closeSettings() {
   document.body.style.overflow = '';
   state.adding = false;
   update();
-  ((current() && current().el.gear) || $('phoneAdd')).focus({ preventScroll: true });
+  ((current() && current().el.gear) || $('footAdd')).focus({ preventScroll: true });
 }
 $('done').onclick = closeSettings;
 $('backdrop').onclick = closeSettings;
