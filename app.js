@@ -247,9 +247,11 @@ function enlarged(s) {
 
 function buildSize(s) {
   const li = document.createElement('li');
-  li.innerHTML = '<button type="button" class="pick"><span class="thumb"><canvas></canvas></span><span><b></b><span class="num dims"></span><span class="num mb"></span><span class="flag"></span></span></button><label class="tick"><input type="checkbox" class="include"></label>';
+  li.innerHTML = '<button type="button" class="pick"><span class="thumb"><canvas></canvas></span><span><b></b><span class="num dims"></span><span class="num mb"></span><span class="flag"></span></span></button><button type="button" class="gear iconBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><label class="tick"><input type="checkbox" class="include"></label>';
   const q = c => li.querySelector(c);
-  s.el = { li, pick: q('.pick'), canvas: q('canvas'), mb: q('.mb'), flag: q('.flag'), include: q('.include') };
+  s.el = { li, pick: q('.pick'), canvas: q('canvas'), mb: q('.mb'), flag: q('.flag'), include: q('.include'), gear: q('.gear') };
+  s.el.gear.setAttribute('aria-label', `Settings for ${s.name}`);
+  s.el.gear.onclick = () => { state.selected = s.id; state.adding = false; update(); openSettings(); };
   q('b').textContent = s.name;
   q('.dims').textContent = `${s.w}×${s.h}`;
   s.el.include.setAttribute('aria-label', `Include ${s.name}, ${s.w}×${s.h}`);
@@ -429,7 +431,7 @@ $('format').onchange = e => { current().format = e.target.value; queueFiles(); u
 $('remove').onclick = () => {
   state.sizes = state.sizes.filter(s => s !== current());
   render();
-  if (phone.matches) $('phoneAdd').focus();
+  if (phone.matches) closeSettings();
   else ((current() && current().el.pick) || $('addTile')).focus();
 };
 
@@ -538,9 +540,8 @@ function closeSettings() {
   document.body.style.overflow = '';
   state.adding = false;
   update();
-  $('openSettings').focus();
+  ((current() && current().el.gear) || $('phoneAdd')).focus({ preventScroll: true });
 }
-$('openSettings').onclick = openSettings;
 $('done').onclick = closeSettings;
 $('backdrop').onclick = closeSettings;
 document.addEventListener('keydown', e => {
