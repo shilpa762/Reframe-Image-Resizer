@@ -61,8 +61,15 @@ h1,h2,p,figure{margin:0}
 #box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(8,9,10,.66)}
 .notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;max-width:824px;margin:12px auto 0;color:var(--mark)}
 .notice button{min-height:44px;padding:0;border:0;background:none;color:var(--text);font-weight:600;text-decoration:underline}
-#sizes{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px}
-#sizes li{position:relative;max-width:100%}
+#dock{display:flex;align-items:center}
+#sizes{flex:1;min-width:0;margin:0;list-style:none;display:flex;align-items:flex-start;gap:24px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--control) transparent}
+#sizes li{position:relative;flex:none}
+/* Centred while everything fits; starts at the left edge once it scrolls. */
+#sizes li:first-child{margin-left:auto}
+#sizes li:last-child{margin-right:auto}
+#dock .iconBtn{margin:0 4px}
+.iconBtn:disabled{opacity:.3;cursor:default}
+@media (prefers-reduced-motion:reduce){#sizes{scroll-behavior:auto}}
 .newImage{background:var(--panel);font-weight:600}
 .outline:hover{border-color:var(--mark)}
 .pick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;padding:0;border:0;background:none;text-align:left}
@@ -154,7 +161,8 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   .phoneSlider input{height:44px}
   .notice{justify-content:flex-start;margin:8px 16px}
   #view{padding:0}
-  #sizes{display:block;padding:0 16px!important}
+  #dock{display:block}
+  #sizes{display:block;overflow:visible;padding:0 16px!important}
   #sizes li{display:flex;align-items:center;border-top:1px solid var(--line)}
   #sizes #addItem{display:none}
   .pick{flex:1;min-width:0;flex-direction:row;align-items:center;gap:12px;min-height:64px}

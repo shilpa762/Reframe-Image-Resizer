@@ -292,6 +292,7 @@ function render() {
   }));
   queueFiles();
   update();
+  updateArrows();
 }
 
 let noticeKey = '';
@@ -419,6 +420,19 @@ $('limit').oninput = e => {
 };
 $('limit').onblur = e => { if (current()) e.target.value = current().limit; limitError(false); };
 
+/* The sizes panel scrolls sideways on larger screens, with arrows when there is more to see */
+function updateArrows() {
+  const u = $('sizes'), more = !phone.matches && u.scrollWidth > u.clientWidth + 1;
+  $('prev').hidden = $('next').hidden = !more;
+  $('prev').disabled = u.scrollLeft < 2;
+  $('next').disabled = u.scrollLeft + u.clientWidth > u.scrollWidth - 2;
+}
+const slide = way => $('sizes').scrollBy({ left: way * $('sizes').clientWidth * 0.8 });
+$('prev').onclick = () => slide(-1);
+$('next').onclick = () => slide(1);
+$('sizes').addEventListener('scroll', updateArrows);
+new ResizeObserver(updateArrows).observe($('sizes'));
+
 /* Adding a size */
 let addOpener = 'addTile';
 function openAdd(e) {
@@ -440,7 +454,8 @@ function addSize(size) {
   $('custom').reset();
   customError();
   render();
-  (phone.matches ? $('done') : size.el.pick).focus();
+  (phone.matches ? $('done') : size.el.pick).focus({ preventScroll: true });
+  if (!phone.matches) size.el.li.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 $('addTile').onclick = $('addTop').onclick = e => state.adding ? closeAdd() : openAdd(e);
 $('phoneAdd').onclick = openAdd;
