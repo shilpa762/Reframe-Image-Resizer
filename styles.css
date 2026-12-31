@@ -39,9 +39,7 @@ h1,h2,p,figure{margin:0}
 .meta,.num{color:var(--muted)}
 .meta{min-width:0;overflow-wrap:anywhere}
 .actions{display:flex;gap:24px;margin-left:auto}
-.link,.text{min-height:44px;padding:0;border:0;background:none;font-weight:500}
-.link:hover{color:var(--mark)}
-.text{align-self:flex-start;color:var(--muted);text-decoration:underline}
+.text{min-height:44px;padding:0;border:0;background:none;font-weight:500;align-self:flex-start;color:var(--muted);text-decoration:underline}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #theme{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--muted)}
 .track{position:relative;width:40px;height:24px;border:1px solid var(--control);border-radius:12px;background:var(--panel)}
@@ -58,6 +56,8 @@ h1,h2,p,figure{margin:0}
 .notice button{min-height:44px;padding:0;border:0;background:none;color:var(--text);font-weight:600;text-decoration:underline}
 #sizes{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px}
 #sizes li{position:relative;max-width:100%}
+.newImage{background:var(--panel);font-weight:600}
+.outline:hover{border-color:var(--mark)}
 .pick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;padding:0;border:0;background:none;text-align:left}
 .thumb{display:flex;align-items:flex-end;height:144px;max-width:100%}
 .thumb canvas{display:block;max-width:100%}

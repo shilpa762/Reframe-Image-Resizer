@@ -345,7 +345,7 @@ function update() {
       else notices.push([start + 'Raise the limit or choose a smaller size.']);
     }
     const big = enlarged(s);
-    if (big) notices.push([`This size needs ${big[1]} px of ${big[0]}. Your image has ${big[2]} px, so it may look soft.`, 'Replace image', () => $('file').click()]);
+    if (big) notices.push([`This size needs ${big[1]} px of ${big[0]}. Your image has ${big[2]} px, so it may look soft.`, 'New Image', () => $('file').click()]);
   }
   showNotices(notices);
 
