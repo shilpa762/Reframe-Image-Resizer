@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reframe: one image, sized for every platform</title>
 <meta name="description" content="Get one image cropped and sized for every place you post. It stays on your device.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Cpath d='M10 5v17h17M5 10h17v17' fill='none' stroke='%23F6C58F' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- The logo, drawn once here and reused on both screens -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="17 17 1309 905"><path d="M577 17H441C427.745 17 417 27.7452 417 41V175C417 188.255 427.745 199 441 199H577C590.255 199 601 188.255 601 175V41C601 27.7452 590.255 17 577 17Z"/><path d="M119 401H33C24.1634 401 17 408.163 17 417V497C17 505.837 24.1634 513 33 513H119C127.837 513 135 505.837 135 497V417C135 408.163 127.837 401 119 401Z"/><path d="M327 536H212C200.954 536 192 544.954 192 556V668C192 679.046 200.954 688 212 688H327C338.046 688 347 679.046 347 668V556C347 544.954 338.046 536 327 536Z"/><path d="M287 165H176C164.402 165 155 174.402 155 186V295C155 306.598 164.402 316 176 316H287C298.598 316 308 306.598 308 295V186C308 174.402 298.598 165 287 165Z" fill="currentColor"/><path d="M495 736H378C366.402 736 357 745.402 357 757V871C357 882.598 366.402 892 378 892H495C506.598 892 516 882.598 516 871V757C516 745.402 506.598 736 495 736Z" fill="currentColor"/><path d="M682 137H1202C1271 137 1326 192 1326 260V797C1326 867 1271 922 1200 922H598C582 922 574 914 574 898V786C574 782 576 780 580 780H1206L889 459C869.667 441 850.333 441 831 459L592 700C580 706 574 701.667 574 687V539C572 523 561 512 546 512H426C409.333 510.667 401 501.667 401 485V319C402.333 303 411.333 294.333 428 293H624C642 292 654 280 655 264V164C656.333 147.333 665.333 138.333 682 137ZM1080 281C1056.4 281 1033.76 290.271 1017.07 306.775C1000.38 323.278 991 345.661 991 369C991 392.339 1000.38 414.722 1017.07 431.225C1033.76 447.729 1056.4 457 1080 457C1103.6 457 1126.24 447.729 1142.93 431.225C1159.62 414.722 1169 392.339 1169 369C1169 345.661 1159.62 323.278 1142.93 306.775C1126.24 290.271 1103.6 281 1080 281Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></symbol></svg>
 <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 
 <!-- Screen 1: add an image -->
 <div id="upload" class="upload">
-  <header>Reframe</header>
+  <header><span class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></span></header>
   <main>
     <div class="intro">
       <h1><span class="wide">Drop an image anywhere</span><span class="narrow">Add your image</span></h1>
@@ -34,7 +36,7 @@
 <!-- Screen 2: set up and download -->
 <div id="workspace" class="app" hidden>
   <header id="bar">
-    <span class="brand">Reframe</span>
+    <span class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></span>
     <span class="actions">
       <button type="button" id="theme" role="switch" aria-checked="false" aria-label="Light mode">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg>
