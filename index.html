@@ -74,7 +74,10 @@
         <button type="button" id="cancelAdd" class="text">Cancel</button>
       </section>
       <section id="editPanel">
-        <div><h2 id="curName" class="big"></h2><span id="curSize" class="num"></span></div>
+        <div>
+          <div class="titleRow"><h2 id="curName" class="big"></h2><button type="button" id="remove" class="iconBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>
+          <span id="curSize" class="num"></span>
+        </div>
         <div class="seg" role="group" aria-label="How to resize">
           <button type="button" id="cropBtn">Crop to fill</button>
           <button type="button" id="fitBtn">Fit whole image</button>
@@ -86,7 +89,6 @@
           <label>Max MB each<input id="limit" type="number" value="2" step="0.1" min="0.01" inputmode="decimal" aria-describedby="limitError"></label>
         </div>
         <p id="limitError" class="error" role="alert" hidden>Enter a limit above 0 MB.</p>
-        <button type="button" id="remove" class="text">Remove this size</button>
       </section>
       <button type="button" id="phoneAdd" class="outline">Add a size</button>
       <section class="all">

@@ -358,6 +358,8 @@ function update() {
   $('bg').value = state.bg;
   if (s) {
     $('curName').textContent = s.name;
+    $('remove').title = 'Delete';
+    $('remove').setAttribute('aria-label', `Delete ${s.name}`);
     $('curSize').textContent = `${s.w}×${s.h} px · ${sizeText(s)}`;
     $('cropBtn').setAttribute('aria-pressed', !fit);
     $('fitBtn').setAttribute('aria-pressed', fit);
