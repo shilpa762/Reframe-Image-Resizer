@@ -275,7 +275,8 @@ function drawThumb(s) {
 function render() {
   const img = state.image;
   $('title').textContent = 'Resize ' + img.name;
-  $('meta').textContent = `${img.name} · ${img.w}×${img.h} · ${mbText(img.bytes)}`;
+  $('metaName').textContent = $('metaName').title = img.name;
+  $('metaRest').textContent = ` | ${img.w}×${img.h} | ${mbText(img.bytes)}`;
   $('stageImg').src = img.url;
   all('#sizes li:not(#addItem)').forEach(li => li.remove());
   state.sizes.forEach(s => { if (!s.el) buildSize(s); $('addItem').before(s.el.li); });
@@ -475,7 +476,7 @@ $('custom').onsubmit = e => {
 };
 
 /* Settings sheet on phones */
-const behind = ['bar', 'main', 'foot'];
+const behind = ['bar', 'details', 'main', 'foot'];
 function openSettings() {
   $('settings').classList.add('open');
   $('settings').setAttribute('role', 'dialog');
