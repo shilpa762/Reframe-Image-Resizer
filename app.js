@@ -306,7 +306,8 @@ function showNotices(list) {
   $('notices').replaceChildren(...list.map(([text, label, action]) => {
     const p = document.createElement('p');
     p.className = 'notice';
-    p.append(text);
+    p.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 22 20.500H2ZM12 10v5M12 17.800v.1"/></svg><span class="noticeText"></span>';
+    p.lastChild.textContent = text;
     if (label) {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label; b.onclick = action;
@@ -350,7 +351,7 @@ function update() {
       else notices.push([start + 'Raise the limit or choose a smaller size.']);
     }
     const big = enlarged(s);
-    if (big) notices.push([`This size needs ${big[1]} px of ${big[0]}. Your image has ${big[2]} px, so it may look soft.`, 'New Image', () => $('file').click()]);
+    if (big) notices.push([`May look soft: needs ${big[1]} px ${big[0]}, has ${big[2]} px`]);
   }
   showNotices(notices);
 
