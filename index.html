@@ -77,16 +77,15 @@
         </div>
         <div class="deskSlider" data-slider><label><span></span><input type="range" min="0" max="100"></label></div>
         <label id="bgRow">Background colour<input type="color" id="bg"></label>
-        <button type="button" id="remove" class="text">Remove this size</button>
-      </section>
-      <button type="button" id="phoneAdd" class="outline">Add a size</button>
-      <section class="all">
-        <h2 class="small">All sizes</h2>
         <div class="pair">
           <label>Format<select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
           <label>Max MB each<input id="limit" type="number" value="2" step="0.1" min="0.01" inputmode="decimal" aria-describedby="limitError"></label>
         </div>
         <p id="limitError" class="error" role="alert" hidden>Enter a limit above 0 MB.</p>
+        <button type="button" id="remove" class="text">Remove this size</button>
+      </section>
+      <button type="button" id="phoneAdd" class="outline">Add a size</button>
+      <section class="all">
         <div class="deskDownload" data-export></div>
       </section>
     </aside>

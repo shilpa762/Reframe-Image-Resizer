@@ -20,11 +20,11 @@ const START_WITH = ['ig', 'li', 'x', 'story'];
 const FORMATS = { 'image/jpeg': ['JPG', 'jpg'], 'image/webp': ['WebP', 'webp'], 'image/png': ['PNG', 'png'] };
 const MB = 1e6, MAX_SIDE = 8000, BEST_QUALITY = 0.92, LOWEST_QUALITY = 0.2;
 
-const makeSize = ([id, name, w, h]) => ({ id, name, w, h, fit: false, pos: 50, on: true, result: null, el: null });
+const makeSize = ([id, name, w, h]) => ({ id, name, w, h, format: 'image/jpeg', limit: 2, fit: false, pos: 50, on: true, result: null, el: null });
 const state = {
   image: null, // { el, small, w, h, name, bytes, url, serial }
   sizes: PRESETS.filter(p => START_WITH.includes(p[0])).map(makeSize),
-  selected: 'story', adding: false, bg: '#1b2a4a', format: 'image/jpeg', limit: 2,
+  selected: 'story', adding: false, bg: '#1b2a4a',
 };
 const current = () => state.sizes.find(s => s.id === state.selected) || state.sizes[0];
 const phone = matchMedia('(max-width: 760px)');
@@ -129,7 +129,7 @@ function drawScaled(ctx, src, sx, sy, sw, sh, dx, dy, dw, dh) {
 function drawSize(canvas, size, src, srcW, srcH) {
   const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H);
-  if (size.fit || state.format === 'image/jpeg') {
+  if (size.fit || size.format === 'image/jpeg') {
     ctx.fillStyle = size.fit ? state.bg : '#fff';
     ctx.fillRect(0, 0, W, H);
   }
@@ -144,12 +144,12 @@ function drawSize(canvas, size, src, srcW, srcH) {
 
 /* ---------- Making the files ---------- */
 
-const settingsKey = s => [state.image.serial, s.fit ? 'fit' + state.bg : 'crop' + s.pos, state.format, state.limit].join('|');
+const settingsKey = s => [state.image.serial, s.fit ? 'fit' + state.bg : 'crop' + s.pos, s.format, s.limit].join('|');
 const isReady = s => !!s.result && s.result.key === settingsKey(s);
 const toBlob = (canvas, type, q) => new Promise(done => canvas.toBlob(done, type, q));
 
 async function makeFile(size) {
-  const key = settingsKey(size), type = state.format, max = state.limit * MB, img = state.image;
+  const key = settingsKey(size), type = size.format, max = size.limit * MB, img = state.image;
   let blob = null;
   try {
     const canvas = newCanvas(size.w, size.h);
@@ -194,7 +194,7 @@ async function runQueue() {
 const slug = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
 function fileName(s) {
   const base = slug(state.image.name.replace(/\.[^.]+$/, '')) || 'image';
-  return `${base}-${slug(s.name)}-${s.w}x${s.h}.${FORMATS[state.format][1]}`;
+  return `${base}-${slug(s.name)}-${s.w}x${s.h}.${FORMATS[s.format][1]}`;
 }
 
 let saving = false;
@@ -202,7 +202,7 @@ async function download() {
   if (!state.sizes.length) return openAdd();
   const chosen = state.sizes.filter(s => s.on);
   if (saving || !chosen.length || !chosen.every(isReady)) return;
-  const files = chosen.filter(s => s.result.blob).map(s => new File([s.result.blob], fileName(s), { type: state.format }));
+  const files = chosen.filter(s => s.result.blob).map(s => new File([s.result.blob], fileName(s), { type: s.format }));
   if (!files.length) return;
   saving = true;
   try {
@@ -235,7 +235,7 @@ function mbText(bytes, over) {
 function sizeText(s) {
   if (!s.on) return 'Not included';
   if (!isReady(s)) return 'Preparing…';
-  return s.result.blob ? mbText(s.result.blob.size, s.result.over) : "Couldn't be made";
+  return s.result.blob ? FORMATS[s.format][0] + ' · ' + mbText(s.result.blob.size, s.result.over) : "Couldn't be made";
 }
 
 function enlarged(s) {
@@ -314,7 +314,7 @@ function showNotices(list) {
 // After any setting changes.
 function update() {
   if (!state.image) return;
-  const s = current(), img = state.image, kind = FORMATS[state.format][0];
+  const s = current(), img = state.image;
   if (s) state.selected = s.id;
 
   const fit = !!s && s.fit;
@@ -340,8 +340,8 @@ function update() {
   if (s) {
     if (s.on && isReady(s) && !s.result.blob) notices.push(['This browser couldn\'t make an image this big. Choose a smaller size.']);
     if (s.on && isReady(s) && s.result.over) {
-      const start = `This ${kind} is ${mbText(s.result.blob.size, true)}, over your ${state.limit} MB limit. `;
-      if (state.format === 'image/png') notices.push([start + 'Switch to JPG or choose a smaller size.', 'Switch to JPG', () => { state.format = 'image/jpeg'; queueFiles(); update(); }]);
+      const start = `This ${FORMATS[s.format][0]} is ${mbText(s.result.blob.size, true)}, over your ${s.limit} MB limit. `;
+      if (s.format === 'image/png') notices.push([start + 'Switch to JPG or choose a smaller size.', 'Switch to JPG', () => { s.format = 'image/jpeg'; queueFiles(); update(); }]);
       else notices.push([start + 'Raise the limit or choose a smaller size.']);
     }
     const big = enlarged(s);
@@ -353,7 +353,6 @@ function update() {
   $('editPanel').hidden = state.adding || !s;
   $('phoneAdd').hidden = state.adding;
   $('addTile').setAttribute('aria-expanded', state.adding);
-  $('format').value = state.format;
   $('bg').value = state.bg;
   if (s) {
     $('curName').textContent = s.name;
@@ -361,6 +360,8 @@ function update() {
     $('cropBtn').setAttribute('aria-pressed', !fit);
     $('fitBtn').setAttribute('aria-pressed', fit);
     $('bgRow').hidden = !fit;
+    $('format').value = s.format;
+    if (document.activeElement !== $('limit')) $('limit').value = s.limit; // don't fight someone typing
   }
   const area = s && !fit ? cropArea(s) : null;
   const room = area && (area.w < 0.9995 ? 'left or right' : area.h < 0.9995 ? 'up or down' : '');
@@ -398,7 +399,7 @@ const setFit = fit => { current().fit = fit; queueFiles(); update(); };
 $('cropBtn').onclick = () => setFit(false);
 $('fitBtn').onclick = () => setFit(true);
 $('bg').oninput = e => { state.bg = e.target.value; queueFiles(); update(); };
-$('format').onchange = e => { state.format = e.target.value; queueFiles(); update(); };
+$('format').onchange = e => { current().format = e.target.value; queueFiles(); update(); };
 $('remove').onclick = () => {
   state.sizes = state.sizes.filter(s => s !== current());
   render();
@@ -410,9 +411,9 @@ const limitError = bad => { $('limitError').hidden = !bad; $('limit').setAttribu
 $('limit').oninput = e => {
   const n = Number(e.target.value), ok = e.target.value !== '' && n > 0;
   limitError(!ok);
-  if (ok) { state.limit = n; queueFiles(); update(); }
+  if (ok) { current().limit = n; queueFiles(); update(); }
 };
-$('limit').onblur = e => { e.target.value = state.limit; limitError(false); };
+$('limit').onblur = e => { if (current()) e.target.value = current().limit; limitError(false); };
 
 /* Adding a size */
 function openAdd() {
