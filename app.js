@@ -354,6 +354,7 @@ function update() {
   $('editPanel').hidden = state.adding || !s;
   $('phoneAdd').hidden = state.adding;
   $('addTile').setAttribute('aria-expanded', state.adding);
+  $('addTop').setAttribute('aria-expanded', state.adding);
   $('bg').value = state.bg;
   if (s) {
     $('curName').textContent = s.name;
@@ -417,7 +418,9 @@ $('limit').oninput = e => {
 $('limit').onblur = e => { if (current()) e.target.value = current().limit; limitError(false); };
 
 /* Adding a size */
-function openAdd() {
+let addOpener = 'addTile';
+function openAdd(e) {
+  addOpener = e && e.currentTarget && e.currentTarget.id === 'addTop' ? 'addTop' : 'addTile';
   state.adding = true;
   update();
   if (phone.matches) openSettings();
@@ -426,7 +429,7 @@ function openAdd() {
 function closeAdd() {
   state.adding = false;
   update();
-  $(phone.matches ? 'phoneAdd' : 'addTile').focus();
+  $(phone.matches ? 'phoneAdd' : addOpener).focus();
 }
 function addSize(size) {
   state.sizes.push(size);
@@ -437,7 +440,7 @@ function addSize(size) {
   render();
   (phone.matches ? $('done') : size.el.pick).focus();
 }
-$('addTile').onclick = () => state.adding ? closeAdd() : openAdd();
+$('addTile').onclick = $('addTop').onclick = e => state.adding ? closeAdd() : openAdd(e);
 $('phoneAdd').onclick = openAdd;
 $('cancelAdd').onclick = closeAdd;
 
