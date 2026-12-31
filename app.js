@@ -510,7 +510,7 @@ phone.addEventListener('change', () => { closeSettings(); update(); });
 /* Dark or light */
 function setLight(light) {
   document.body.classList.toggle('light', light);
-  $('theme').textContent = light ? 'Dark mode' : 'Light mode';
+  $('theme').setAttribute('aria-checked', light);
 }
 $('theme').onclick = () => {
   const light = !document.body.classList.contains('light');

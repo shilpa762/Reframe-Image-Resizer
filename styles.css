@@ -42,6 +42,13 @@ h1,h2,p,figure{margin:0}
 .link,.text{min-height:44px;padding:0;border:0;background:none;font-weight:500}
 .link:hover{color:var(--mark)}
 .text{align-self:flex-start;color:var(--muted);text-decoration:underline}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--muted)}
+.track{position:relative;width:40px;height:24px;border:1px solid var(--control);border-radius:12px;background:var(--panel)}
+.track::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mark);transition:transform .15s}
+#theme[aria-checked=true] .track::after{transform:translateX(16px)}
+#theme[aria-checked=false] .icon:first-child,#theme[aria-checked=true] .icon:last-child{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.track::after{transition:none}}
 .body{flex:1;display:flex}
 #main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px}
 #stage{position:relative;width:min(100%,824px,calc(var(--stage-h)*var(--r,1.6)));aspect-ratio:var(--r,1.6);margin:0 auto;overflow:hidden}
