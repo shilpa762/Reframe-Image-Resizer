@@ -69,19 +69,20 @@
     <div id="backdrop" hidden></div>
     <aside id="settings" aria-label="Settings">
       <button type="button" id="done" class="outline">Done</button>
-      <section id="addPanel" hidden>
-        <h2>Add a size</h2>
-        <div id="extras"></div>
-        <form id="custom" novalidate>
+      <form id="addPanel" novalidate hidden>
+        <h2 id="addTitle" tabindex="-1">Add a size</h2>
+        <div id="extras" role="group" aria-label="Platform sizes"></div>
+        <div id="custom">
           <label class="full">Name<input id="cn" maxlength="40" placeholder="Custom size" autocomplete="off" aria-describedby="customError"></label>
           <label>Width (px)<input id="cw" inputmode="numeric" autocomplete="off" aria-describedby="customError"></label>
           <label>Height (px)<input id="ch" inputmode="numeric" autocomplete="off" aria-describedby="customError"></label>
-          <label>Ratio (optional)<input id="cr" placeholder="4:5" autocomplete="off" aria-describedby="customError"></label>
-          <button class="outline">Add</button>
+          <label class="full">Ratio (optional)<input id="cr" placeholder="4:5" autocomplete="off" aria-describedby="customError"></label>
+          <label>Format<select id="af"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+          <label>Max MB<input id="am" type="number" value="2" step="0.1" min="0.01" inputmode="decimal" aria-describedby="customError"></label>
           <p id="customError" class="error" role="alert" hidden></p>
-        </form>
-        <button type="button" id="cancelAdd" class="text">Cancel</button>
-      </section>
+        </div>
+        <div class="addActions"><button type="button" id="cancelAdd" class="outline">Cancel</button><button id="addGo" class="primary">Add</button></div>
+      </form>
       <section id="editPanel">
         <div>
           <div class="titleRow"><h2 id="curName" class="big"></h2><button type="button" id="remove" class="iconBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>
@@ -99,7 +100,7 @@
         </div>
         <p id="limitError" class="error" role="alert" hidden>Enter a limit above 0 MB.</p>
       </section>
-      <section class="all">
+      <section class="all" id="downloadPanel">
         <div class="deskDownload" data-export></div>
       </section>
     </aside>

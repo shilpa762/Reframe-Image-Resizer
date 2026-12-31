@@ -100,7 +100,7 @@ h1,h2,p,figure{margin:0}
 .outline{min-height:40px;padding:0 12px;background:none;border:1px solid var(--control);border-radius:6px}
 
 aside{flex:0 0 304px;display:flex;flex-direction:column;gap:24px;padding:24px;background:var(--panel);border-left:1px solid var(--line)}
-aside section{display:flex;flex-direction:column;gap:16px}
+aside :is(section,form){display:flex;flex-direction:column;gap:16px}
 aside h2{font-size:18px}
 aside h2.big{font-size:24px;line-height:1.25}
 aside label{display:block;min-width:0}
@@ -110,6 +110,13 @@ aside ::placeholder{color:var(--muted);opacity:1}
 input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--mark)}
 #extras button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 #extras button:hover{color:var(--mark)}
+#extras button[aria-pressed=true]{color:var(--mark);font-weight:600;box-shadow:inset 0 -2px var(--mark)}
+#addTitle{outline:0}
+/* Add and Cancel stay at the bottom of the panel while the form scrolls behind them. */
+#addPanel{flex:1 0 auto!important}
+.addActions{display:flex;gap:8px;position:sticky;bottom:-24px;margin:auto -24px -24px;padding:16px 24px 24px;background:var(--panel);border-top:1px solid var(--line)}
+.addActions button{flex:1;min-height:48px;font-weight:600}
+.addActions .primary{font-weight:700}
 #custom{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px 8px}
 .full,#custom .error{grid-column:1/-1}
 .titleRow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -205,7 +212,8 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   aside.open{display:flex}
   aside>*{flex:none}
   #done{display:block;align-self:flex-end;min-height:44px;padding:0 20px;font-weight:600}
-  .all,#cancelAdd{display:none!important}
+  .all{display:none!important}
+  .addActions{bottom:calc(-24px - env(safe-area-inset-bottom));margin:0 -16px calc(-24px - env(safe-area-inset-bottom));padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
   aside :is(input,select):not([type=range],[type=color]){height:44px;font-size:16px}
   .outline,.seg button{min-height:44px}
   #backdrop{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.45)}

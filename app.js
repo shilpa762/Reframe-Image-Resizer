@@ -289,7 +289,8 @@ function render() {
     dims.className = 'num';
     dims.textContent = `${p[2]}×${p[3]}`;
     b.append(p[1], dims);
-    b.onclick = () => addSize(makeSize(p));
+    b.dataset.id = p[0];
+    b.onclick = () => pickPreset(p);
     return b;
   }));
   queueFiles();
@@ -353,7 +354,7 @@ function update() {
   }
   showNotices(notices);
 
-  $('done').textContent = state.adding ? 'Cancel' : 'Done';
+  $('done').hidden = $('downloadPanel').hidden = state.adding;
   $('addPanel').hidden = !state.adding;
   $('editPanel').hidden = state.adding || !s;
   $('addTile').setAttribute('aria-expanded', state.adding);
@@ -464,6 +465,9 @@ function openAdd(e) {
   addOpener = e && e.currentTarget && e.currentTarget.id === 'addTop' ? 'addTop' : 'addTile';
   state.adding = true;
   update();
+  $('addPanel').reset();
+  customError();
+  markPreset();
   $('settings').scrollTop = 0;
   if (phone.matches) openSettings();
   if (!phone.matches) ($('extras').querySelector('button') || $('cn')).focus();
@@ -478,8 +482,6 @@ function addSize(size) {
   state.sizes.push(size);
   state.selected = size.id;
   state.adding = false;
-  $('custom').reset();
-  customError();
   render();
   closeSettings();
   size.el.pick.focus({ preventScroll: true });
@@ -492,7 +494,7 @@ $('footAdd').onclick = openAdd;
 $('cancelAdd').onclick = closeAdd;
 
 function customError(field, text) {
-  ['cn', 'cw', 'ch', 'cr'].forEach(id => $(id).setAttribute('aria-invalid', id === field));
+  ['cn', 'cw', 'ch', 'cr', 'am'].forEach(id => $(id).setAttribute('aria-invalid', id === field));
   $('customError').textContent = text || '';
   $('customError').hidden = !text;
   if (field) $(field).focus();
@@ -510,7 +512,20 @@ function fillFrom(id) {
 $('cw').oninput = () => fillFrom('cw');
 $('ch').oninput = () => fillFrom('ch');
 $('cr').oninput = () => fillFrom($('cw').value || !$('ch').value ? 'cw' : 'ch');
-$('custom').onsubmit = e => {
+
+// Choosing a platform fills in the form, so its format and Max MB can be set before adding.
+function pickPreset([, name, w, h]) {
+  $('cn').value = name; $('cw').value = w; $('ch').value = h; $('cr').value = '';
+  customError();
+  markPreset();
+}
+const typedPreset = () => PRESETS.find(p => p[1] === $('cn').value.trim() && p[2] === Number($('cw').value) && p[3] === Number($('ch').value));
+function markPreset() {
+  const p = typedPreset();
+  for (const b of $('extras').children) b.setAttribute('aria-pressed', !!p && b.dataset.id === p[0]);
+}
+$('addPanel').addEventListener('input', markPreset);
+$('addPanel').onsubmit = e => {
   e.preventDefault();
   if ($('cr').value.trim() && !readRatio()) return customError('cr', 'Enter a ratio like 4:5.');
   for (const [id, side] of [['cw', 'width'], ['ch', 'height']]) {
@@ -519,11 +534,14 @@ $('custom').onsubmit = e => {
     if (!Number.isInteger(n)) return customError(id, `Enter the ${side} as a whole number.`);
     if (n > MAX_SIDE) return customError(id, `Enter a ${side} of ${MAX_SIDE} px or less.`);
   }
+  const limit = Number($('am').value);
+  if (!(limit > 0)) return customError('am', 'Enter a limit above 0 MB.');
   const w = Number($('cw').value), h = Number($('ch').value);
   const name = $('cn').value.trim() || 'Custom size';
   // Same name and dimensions would also mean the same file name.
   if (state.sizes.some(s => slug(s.name) === slug(name) && s.w === w && s.h === h)) return customError('cn', 'You already have this size. Change its name or dimensions.');
-  addSize(makeSize([`custom-${name}-${w}x${h}`, name, w, h]));
+  const size = makeSize(typedPreset() || [`custom-${name}-${w}x${h}`, name, w, h]);
+  addSize(Object.assign(size, { limit, format: $('af').value }));
 };
 
 /* Settings sheet on phones */
@@ -536,7 +554,7 @@ function openSettings() {
   behind.forEach(id => { $(id).inert = true; });
   document.body.style.overflow = 'hidden';
   $('settings').scrollTop = 0;
-  $('done').focus();
+  $(state.adding ? 'addTitle' : 'done').focus();
 }
 function closeSettings() {
   if (!$('settings').classList.contains('open')) return;
@@ -572,4 +590,4 @@ $('theme').onclick = () => {
 try { setLight(localStorage.getItem('reframe-theme') === 'light'); } catch { setLight(false); }
 
 // Safari and some others can't create WebP files, so don't offer it there.
-if (!newCanvas(1, 1).toDataURL('image/webp').startsWith('data:image/webp')) $('format').querySelector('[value="image/webp"]').remove();
+if (!newCanvas(1, 1).toDataURL('image/webp').startsWith('data:image/webp')) all('option[value="image/webp"]').forEach(o => o.remove());
