@@ -326,6 +326,7 @@ function update() {
   $('box').hidden = !s || fit;
   if (s && !fit) {
     const a = cropArea(s);
+    $('box').dataset.move = a.w < 0.9995 ? 'x' : a.h < 0.9995 ? 'y' : '';
     Object.assign($('box').style, { left: a.x * 100 + '%', top: a.y * 100 + '%', width: a.w * 100 + '%', height: a.h * 100 + '%' });
   }
 
@@ -400,6 +401,26 @@ all('[data-export]').forEach(box => {
   box.querySelector('.download').onclick = download;
 });
 all('[data-slider] input').forEach(i => i.addEventListener('input', () => { current().pos = Number(i.value); queueFiles(); update(); }));
+
+/* Dragging the crop in the preview. It moves along whichever direction has spare image. */
+let drag = null;
+$('box').addEventListener('pointerdown', e => {
+  if (drag || e.button) return;
+  const a = cropArea(current()), stage = $('stage').getBoundingClientRect();
+  const sideways = a.w < 0.9995, spare = sideways ? stage.width * (1 - a.w) : stage.height * (1 - a.h);
+  if (spare < 1) return;
+  drag = { id: e.pointerId, size: current(), sideways, spare, from: sideways ? e.clientX : e.clientY, pos: current().pos };
+  $('box').setPointerCapture(e.pointerId);
+});
+$('box').addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const moved = (drag.sideways ? e.clientX : e.clientY) - drag.from;
+  drag.size.pos = Math.min(100, Math.max(0, drag.pos + moved / drag.spare * 100));
+  queueFiles();
+  update();
+});
+for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) $('box').addEventListener(end, e => { if (drag && e.pointerId === drag.id) drag = null; });
+
 const setFit = fit => { current().fit = fit; queueFiles(); update(); };
 $('cropBtn').onclick = () => setFit(false);
 $('fitBtn').onclick = () => setFit(true);
