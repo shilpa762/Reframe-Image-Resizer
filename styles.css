@@ -75,12 +75,12 @@ h1,h2,p,figure{margin:0}
 .notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;max-width:824px;margin:12px auto 0;color:var(--mark)}
 .notice button{min-height:44px;padding:0;border:0;background:none;color:var(--text);font-weight:600;text-decoration:underline}
 #dock{display:flex;align-items:center}
-#sizes{flex:1;min-width:0;margin:0;list-style:none;display:flex;align-items:flex-start;gap:24px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--control) transparent}
+#sizes{flex:1;min-width:0;margin:0;list-style:none;display:flex;align-items:flex-start;gap:24px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
 #sizes li{position:relative;flex:none}
 /* Centred while everything fits; starts at the left edge once it scrolls. */
 #sizes li:first-child{margin-left:auto}
 #sizes li:last-child{margin-right:auto}
-#dock .iconBtn{margin:0 4px}
+#dock>.iconBtn{align-self:flex-start;margin:50px 4px 0}
 .iconBtn:disabled{opacity:.3;cursor:default}
 @media (prefers-reduced-motion:reduce){#sizes{scroll-behavior:auto}}
 .newImage{background:var(--panel);font-weight:600}
@@ -91,7 +91,6 @@ h1,h2,p,figure{margin:0}
 .pick[aria-pressed=true] canvas{outline:3px solid var(--mark);outline-offset:3px}
 .pick b{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .pick .num{display:block}
-.pick .flag{display:block;color:var(--mark);font-weight:600}
 .tick{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px}
 .tick input{width:24px;height:24px;margin:0;accent-color:var(--mark)}
 .app li:not(.off) .tick{display:none}
@@ -131,6 +130,7 @@ input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var
 .download{width:100%;min-height:48px;border:0;border-radius:6px;background:var(--text);color:var(--bg);font-size:16px;font-weight:700}
 .download[aria-disabled=true]{opacity:.6;cursor:default}
 .saveNote{min-height:42px;color:var(--muted)}
+.saveNote .warn{color:var(--mark);font-weight:500}
 progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
 #dropHint{position:fixed;inset:16px;z-index:9;display:grid;place-items:center;border:3px dashed #F6C58F;border-radius:12px;background:rgba(20,33,61,.92);color:#FBF7F2;font-size:32px;font-weight:700;pointer-events:none}
 
@@ -140,11 +140,15 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   .body{min-height:0}
   /* Image details sit in the middle of the top line and take up at most 30% of it. */
   .app header{display:grid;grid-template-columns:auto minmax(0,30vw) auto;justify-content:space-between;gap:12px}
-  #view,aside{overflow:auto}
-  #view{flex:1;min-height:0}
-  #dock,aside>*{flex:none}
+  #main,aside{overflow:auto}
+  #view,#dock,aside>*{flex:none}
+  /* The sizes panel is pinned with its last 58px (dimensions and file size) below the window edge.
+     Scrolling down brings them into view. 166px is the part that always shows: picture and name. */
+  #view{min-height:calc(100% - 166px)}
+  #dock{position:sticky;bottom:-58px;z-index:1}
+  .pick b{margin-bottom:8px}
   /* The preview shrinks on short windows so the sizes panel and warnings stay in view. */
-  .app{--stage-h:clamp(180px,100dvh - 388px,515px)}
+  .app{--stage-h:clamp(180px,100dvh - 332px,515px)}
 }
 @media (min-width:1100px){
   .app header{grid-template-columns:1fr minmax(0,30vw) 1fr}
@@ -193,7 +197,9 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   #foot{display:flex;gap:8px;z-index:2;position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
   #footAdd{flex:none;min-height:48px;font-weight:600}
   #foot [data-export]{flex:1;min-width:0}
-  #foot .saveNote{display:none}
+  #foot .saveNote:not(:has(.warn)){display:none}
+  #foot .saveNote{padding-top:8px}
+  #foot .busy{display:none}
   .deskDownload{display:none}
   aside{display:none;position:fixed;inset:auto 0 0;z-index:5;max-height:72vh;max-height:72dvh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));border-left:0;border-radius:12px 12px 0 0;overscroll-behavior:contain}
   aside.open{display:flex}

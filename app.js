@@ -76,7 +76,7 @@ async function openFile(file) {
   closeSettings();
   render();
   scrollTo(0, 0);
-  $('view').scrollTop = 0;
+  $('main').scrollTop = 0;
   $('title').focus({ preventScroll: true });
 }
 
@@ -247,9 +247,9 @@ function enlarged(s) {
 
 function buildSize(s) {
   const li = document.createElement('li');
-  li.innerHTML = '<button type="button" class="pick"><span class="thumb"><canvas></canvas></span><span><b></b><span class="num dims"></span><span class="num mb"></span><span class="flag"></span></span></button><button type="button" class="gear iconBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><label class="tick"><input type="checkbox" class="include"></label>';
+  li.innerHTML = '<button type="button" class="pick"><span class="thumb"><canvas></canvas></span><span><b></b><span class="num dims"></span><span class="num mb"></span></span></button><button type="button" class="gear iconBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><label class="tick"><input type="checkbox" class="include"></label>';
   const q = c => li.querySelector(c);
-  s.el = { li, pick: q('.pick'), canvas: q('canvas'), mb: q('.mb'), flag: q('.flag'), include: q('.include'), gear: q('.gear') };
+  s.el = { li, pick: q('.pick'), canvas: q('canvas'), mb: q('.mb'), include: q('.include'), gear: q('.gear') };
   s.el.gear.setAttribute('aria-label', `Settings for ${s.name}`);
   s.el.gear.onclick = () => { state.selected = s.id; state.adding = false; update(); openSettings(); };
   q('b').textContent = s.name;
@@ -338,7 +338,6 @@ function update() {
     z.el.li.classList.toggle('off', !z.on);
     z.el.include.checked = z.on;
     z.el.mb.textContent = sizeText(z);
-    z.el.flag.textContent = [z.on && isReady(z) && z.result.over && 'Over limit', enlarged(z) && 'Enlarged'].filter(Boolean).join(' · ');
   }
 
   const notices = [];
@@ -384,11 +383,14 @@ function update() {
   const chosen = state.sizes.filter(z => z.on), done = chosen.filter(isReady).length;
   const busy = done < chosen.length, good = chosen.filter(z => !isReady(z) || z.result.blob).length;
   const label = !state.sizes.length ? 'Add a size' : !good ? 'No sizes to download' : `Download ${good} image${good === 1 ? '' : 's'}`;
+  const over = chosen.filter(z => isReady(z) && z.result.over).length;
   all('[data-export]').forEach(box => {
     // Phones have no room for the progress bar, so the button shows progress instead.
     box.querySelector('.download').textContent = busy && box.parentElement.id === 'foot' ? `Preparing ${done} of ${chosen.length}` : label;
     box.querySelector('.download').setAttribute('aria-disabled', busy || (!!state.sizes.length && !good));
     box.querySelector('.idle').hidden = busy;
+    box.querySelector('.idle').classList.toggle('warn', over > 0);
+    box.querySelector('.idle').textContent = !over ? 'Saved as separate files. Nothing is uploaded.' : over === 1 ? '1 image is over its MB limit. Select it to see why.' : `${over} images are over their MB limits. Select one to see why.`;
     box.querySelector('.busy').hidden = !busy;
     box.querySelector('.count').textContent = `${done} of ${chosen.length} done`;
     const bar = box.querySelector('progress');
@@ -481,7 +483,9 @@ function addSize(size) {
   render();
   closeSettings();
   size.el.pick.focus({ preventScroll: true });
-  size.el.li.scrollIntoView({ block: phone.matches ? 'center' : 'nearest', inline: 'center' });
+  const li = size.el.li, list = $('sizes');
+  if (phone.matches) li.scrollIntoView({ block: 'center' });
+  else list.scrollLeft += li.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - li.offsetWidth) / 2;
 }
 $('addTile').onclick = $('addTop').onclick = e => state.adding ? closeAdd() : openAdd(e);
 $('footAdd').onclick = openAdd;
