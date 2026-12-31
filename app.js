@@ -40,7 +40,7 @@ function showLoadError(text) {
 }
 
 async function openFile(file) {
-  if (!file) return;
+  if (!file || $('leave').open) return;
   const serial = ++loadSerial;
   showLoadError('');
   const ext = (/\.([^.]+)$/.exec(file.name) || [])[1] || '';
@@ -572,11 +572,25 @@ function closeSettings() {
 $('done').onclick = closeSettings;
 $('backdrop').onclick = closeSettings;
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || $('leave').open) return;
   if ($('settings').classList.contains('open')) closeSettings();
   else if (state.adding) closeAdd();
 });
 phone.addEventListener('change', () => { closeSettings(); update(); });
+
+/* The logo goes back to the first screen, asking first when there is work to lose */
+all('.brand').forEach(link => link.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // opening in a new tab or window loses nothing
+  e.preventDefault();
+  if (state.image) $('leave').showModal();
+  else location.reload();
+}));
+$('leaveCancel').onclick = () => $('leave').close();
+$('leaveGo').onclick = () => location.reload(); // a fresh page is a full reset; the theme is remembered
+$('leave').addEventListener('click', e => {
+  const r = $('leave').getBoundingClientRect();
+  if (e.target === $('leave') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('leave').close();
+});
 
 /* Dark or light */
 function setLight(light) {

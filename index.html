@@ -16,7 +16,7 @@
 
 <!-- Screen 1: add an image -->
 <div id="upload" class="upload">
-  <header><span class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></span></header>
+  <header><a class="brand" href="index.html" aria-label="Reframe home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></a></header>
   <main>
     <div class="intro">
       <h1><span class="wide">Drop an image anywhere</span><span class="narrow">Add your image</span></h1>
@@ -36,7 +36,7 @@
 <!-- Screen 2: set up and download -->
 <div id="workspace" class="app" hidden>
   <header id="bar">
-    <span class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></span>
+    <a class="brand" href="index.html" aria-label="Reframe home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="word">Reframe</span></a>
     <p id="meta"><span id="metaName"></span><span id="metaRest"></span></p>
     <span class="actions">
       <button type="button" id="theme" role="switch" aria-checked="false" aria-label="Light mode">
@@ -105,6 +105,11 @@
       </section>
     </aside>
   </div>
+  <dialog id="leave" aria-labelledby="leaveTitle" aria-describedby="leaveText">
+    <h2 id="leaveTitle">Leave this image?</h2>
+    <p id="leaveText">Your crops and sizes will be cleared.</p>
+    <div class="leaveActions"><button type="button" id="leaveCancel" class="outline">Cancel</button><button type="button" id="leaveGo" class="primary">Leave</button></div>
+  </dialog>
   <footer id="foot"><button type="button" id="footAdd" class="primary">Add size</button><div data-export></div></footer>
 </div>
 <div id="dropHint" hidden>Drop to add this image</div>
