@@ -45,18 +45,21 @@ h1,h2,p,figure{margin:0}
 .light .app{--bg:#E8E8E6;--panel:#FFF;--dock:#DADBD8;--text:#17181A;--muted:#4C4F54;--line:#D3D4D2;--control:#73777C;--mark:#8A4B00;--error:#A3211A;color-scheme:light}
 .app .error{color:var(--error)}
 .app header{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:8px 24px 0}
+.actions{align-items:center}
 .app .brand{font-size:18px}
 .num{color:var(--muted)}
 #details{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:8px 24px;border-bottom:1px solid var(--line)}
 #meta{display:flex;min-width:0;color:var(--muted);white-space:pre}
 #metaName{overflow:hidden;text-overflow:ellipsis;color:var(--text);font-weight:500}
 #metaRest{flex:none}
-#addTop{flex:none;font-weight:600}
+/* The same yellow as Choose image on the first screen */
+.primary{min-height:40px;padding:0 16px;border:0;border-radius:6px;background:#F6C58F;color:#14213D;font-weight:700}
+.primary:hover{background:#FFDDB5}
 .newImage,#addTop{min-width:104px}
-.actions{display:flex;gap:24px;margin-left:auto}
+.actions{display:flex;gap:8px;margin-left:auto}
 .text{min-height:44px;padding:0;border:0;background:none;font-weight:500;align-self:flex-start;color:var(--muted);text-decoration:underline}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#theme{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--muted)}
+#theme{margin-right:16px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--muted)}
 .track{position:relative;width:40px;height:24px;border:1px solid var(--control);border-radius:12px;background:var(--panel)}
 .track::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mark);transition:transform .15s}
 #theme[aria-checked=true] .track::after{transform:translateX(16px)}
@@ -164,7 +167,7 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
   .app{--stage-h:min(300px,40dvh)}
   .app header{padding:4px 16px 0}
   #details{min-height:36px;padding:4px 16px 8px}
-  .actions{gap:16px}
+  #theme{margin-right:8px}
   .body{display:block}
   #main{display:block;padding:0 0 16px}
   .phoneSlider{display:block;padding:8px 16px}
@@ -200,7 +203,7 @@ progress{display:block;width:100%;height:12px;accent-color:var(--mark)}
 @media (max-width:360px){
   .app header{gap:0 6px;padding:4px 12px 0}
   #details{padding:4px 12px 8px}
-  .actions{gap:8px}
+  .actions{gap:0}
   #theme{gap:3px}
   .newImage{min-width:0;padding:0 7px}
 }
